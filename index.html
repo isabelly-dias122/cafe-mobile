@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Configurações do aplicativo -->
+    <meta name="theme-color" content="#6f4e37" />
+    <meta
+      name="description"
+      content="Aplicativo Café Mobile: conheça nosso cardápio, faça pedidos e fotografe seu café."
+    />
+
+    <title>Café Mobile</title>
+
+    <!-- Estilo do aplicativo -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Configuração do PWA -->
+    <link rel="manifest" href="manifest.json" />
+  </head>
+
+  <body>
+    <!-- Cabeçalho -->
+    <header class="topo">
+      <h1>☕ Café Mobile</h1>
+
+      <button id="btn-tema" class="btn-tema" type="button">
+        🌙 Modo escuro
+      </button>
+    </header>
+
+    <!-- Aviso de conexão -->
+    <div id="aviso-offline" class="aviso-offline" hidden>
+      ⚠️ Você está offline. Algumas funcionalidades podem não estar disponíveis.
+    </div>
+
+    <main>
+      <!-- ===== Tela 1: Cardápio ===== -->
+      <section id="tela-cardapio" class="tela">
+        <div class="filtros">
+          <button class="filtro ativo" data-categoria="Todos">Todos</button>
+          <button class="filtro" data-categoria="Cafés">Cafés</button>
+          <button class="filtro" data-categoria="Geladas">Geladas</button>
+          <button class="filtro" data-categoria="Salgados">Salgados</button>
+          <button class="filtro" data-categoria="Doces">Doces</button>
+        </div>
+
+        <div id="lista-produtos" class="lista-produtos"></div>
+      </section>
+
+      <!-- ===== Tela 2: Pedido ===== -->
+      <section id="tela-pedido" class="tela" hidden>
+        <h2>Seu pedido</h2>
+
+        <ul id="lista-pedido" class="lista-pedido"></ul>
+
+        <div class="campo-observacao">
+          <label for="observacao-pedido">Observações do pedido</label>
+          <textarea
+            id="observacao-pedido"
+            placeholder="Ex.: sem açúcar, leite sem lactose..."
+            maxlength="250"
+            rows="3"
+          ></textarea>
+          <small>Máximo de 250 caracteres.</small>
+        </div>
+
+        <div class="total">
+          <span>Total</span>
+          <strong id="total-pedido">R$ 0,00</strong>
+        </div>
+
+        <button id="btn-finalizar" class="btn-principal">
+          Finalizar pedido
+        </button>
+      </section>
+
+      <!-- ===== Tela 3: Meu Café ===== -->
+      <section id="tela-camera" class="tela" hidden>
+        <h2>Meu Café</h2>
+
+        <p class="dica">Fotografe seu café e monte sua galeria.</p>
+
+        <!-- Área da câmera -->
+        <div id="area-camera" class="area-camera">
+          <video id="video" autoplay playsinline muted></video>
+
+          <p class="camera-desligada">📷 Câmera desligada</p>
+        </div>
+
+        <!-- Canvas utilizado para capturar as fotos -->
+        <canvas id="canvas" hidden></canvas>
+
+        <!-- Botões da câmera -->
+        <div class="botoes-camera">
+          <button id="btn-ligar-camera" class="btn-principal">
+            Ligar câmera
+          </button>
+
+          <button
+            id="btn-foto"
+            class="btn-foto"
+            aria-label="Tirar foto"
+            disabled
+          ></button>
+
+          <button id="btn-trocar-camera" class="btn-secundario" disabled>
+            🔄 Trocar
+          </button>
+        </div>
+
+        <!-- Abrir o aplicativo de câmera do celular -->
+        <label class="btn-secundario btn-arquivo">
+          📁 Usar o app de câmera
+
+          <input
+            type="file"
+            id="input-foto"
+            accept="image/*"
+            capture="environment"
+          />
+        </label>
+
+        <!-- Galeria com contador de fotos -->
+        <h3 id="tituloGaleria">Galeria (0)</h3>
+
+        <div id="galeria" class="galeria"></div>
+      </section>
+    </main>
+
+    <!-- ===== Barra de navegação ===== -->
+    <nav class="abas">
+      <button class="aba ativa" data-tela="tela-cardapio">
+        ☕
+        <span>Cardápio</span>
+      </button>
+
+      <button class="aba" data-tela="tela-pedido">
+        🧾
+        <span>Pedido</span>
+
+        <span id="contador-pedido" class="contador" hidden> 0 </span>
+      </button>
+
+      <button class="aba" data-tela="tela-camera">
+        📷
+        <span>Meu Café</span>
+      </button>
+    </nav>
+
+    <!-- Mensagem de aviso -->
+    <div id="aviso" class="aviso" role="status"></div>
+
+    <!-- ===== Arquivos JavaScript originais ===== -->
+    <script src="js/dados.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/camera.js"></script>
+
+    <!-- ===== Registro do Service Worker (PWA) ===== -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker
+            .register("./sw.js")
+
+            .then(function (registro) {
+              console.log("PWA registrado com sucesso!", registro);
+            })
+
+            .catch(function (erro) {
+              console.error("Erro ao registrar o PWA:", erro);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
