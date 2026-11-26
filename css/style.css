@@ -1,3 +1,4 @@
+
 /* ==========================================================
    Café Mobile - estilos
    Mobile-first: desenvolvido primeiro para celulares.
@@ -541,28 +542,33 @@ body.tema-escuro {
   color: var(--cor-texto);
 }
 
+/* Navegação */
 body.tema-escuro .abas {
   background: #29221d;
   border-top-color: #49382d;
 }
 
+/* Botões de quantidade */
 body.tema-escuro .btn-qtd {
   background: #302720;
   color: #f5eee7;
   border-color: var(--cor-destaque);
 }
 
+/* Botões secundários */
 body.tema-escuro .btn-secundario {
   color: #e5bd91;
   border-color: var(--cor-destaque);
 }
 
+/* Cards e fotos */
 body.tema-escuro .foto,
 body.tema-escuro .card,
 body.tema-escuro .item-pedido {
   background: var(--cor-card);
 }
 
+/* Filtros */
 body.tema-escuro .filtro {
   color: #e5bd91;
   border-color: var(--cor-destaque);
@@ -571,6 +577,49 @@ body.tema-escuro .filtro {
 body.tema-escuro .filtro.ativo {
   background: var(--cor-destaque);
   color: #1c1917;
+}
+
+/* Textos dos cards */
+body.tema-escuro .card,
+body.tema-escuro .card-info h3,
+body.tema-escuro .card-info p {
+  color: var(--cor-texto);
+}
+
+/* PREÇOS DOS PRODUTOS - CORRIGIDO */
+body.tema-escuro .card-info strong {
+  color: #ffffff !important;
+}
+
+/* Textos dos pedidos */
+body.tema-escuro .item-pedido,
+body.tema-escuro .item-pedido .nome,
+body.tema-escuro .item-pedido small {
+  color: var(--cor-texto);
+}
+
+/* Total do pedido */
+body.tema-escuro .total,
+body.tema-escuro .total strong,
+body.tema-escuro #total-pedido {
+  color: var(--cor-texto);
+}
+
+/* Campos de texto */
+body.tema-escuro textarea {
+  background: var(--cor-card);
+  color: var(--cor-texto);
+  border-color: var(--cor-destaque);
+}
+
+body.tema-escuro textarea::placeholder {
+  color: var(--cor-texto-suave);
+}
+
+/* Rótulos da observação */
+body.tema-escuro .campo-observacao label,
+body.tema-escuro .campo-observacao small {
+  color: var(--cor-texto);
 }
 
 /* ---------- Aviso de conexão offline ---------- */
